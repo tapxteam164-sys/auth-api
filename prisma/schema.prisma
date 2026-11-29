@@ -7,3 +7,18 @@ datasource db {
   url       = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
 }
+
+
+model User {
+  id           Int       @id @default(autoincrement())
+  fullName     String
+  email        String    @unique
+  passwordHash String?
+  dateOfBirth  DateTime?
+  school       String?
+  occupation   String?
+  income       Int?
+  googleId     String?   @unique
+  githubId     String?   @unique
+  createdAt    DateTime  @default(now())
+}
