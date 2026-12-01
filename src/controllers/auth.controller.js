@@ -67,3 +67,30 @@ export const login = async (req, res) => {
         res.status(500).json({ message: "Something went wrong" });
     }
 };
+
+export const getMe = async (req, res) => {
+    try {
+        const user = await prisma.user.findUnique({
+            where: { id: req.userId },
+            select: {
+                id: true,
+                fullName: true,
+                email: true,
+                dateOfBirth: true,
+                school: true,
+                occupation: true,
+                income: true,
+                createdAt: true,
+            },
+        });
+
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        res.json({ message: `Welcome, ${user.fullName}`, user });
+    } catch (error) {
+        console.error("Get profile failed:", error.code || error.name);
+        res.status(500).json({ message: "Something went wrong" });
+    }
+};
