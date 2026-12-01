@@ -16,6 +16,11 @@ export const registerSchema = z.object({
     income: z.number().int().min(0).max(2147483647).optional(),
 });
 
+export const loginSchema = z.object({
+    email: z.string().trim().toLowerCase().pipe(z.email("Enter a valid email")),
+    password: z.string().min(1, "Enter your password"),
+});
+
 export const validate = (schema) => (req, res, next) => {
     const result = schema.safeParse(req.body);
 

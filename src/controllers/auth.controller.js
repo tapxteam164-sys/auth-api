@@ -1,5 +1,6 @@
 import bcrypt from "bcrypt";
 import prisma from "../db.js";
+import jwt from "jsonwebtoken";
 
 export const register = async (req, res) => {
     try {
@@ -28,6 +29,41 @@ export const register = async (req, res) => {
         }
 
         console.error("Register failed:", error.code || error.name);
+        res.status(500).json({ message: "Something went wrong" });
+    }
+};
+
+export const login = async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        const user = await prisma.user.findUnique({ where: { email } });
+
+        const passwordMatches = user?.passwordHash
+            ? await bcrypt.compare(password, user.passwordHash)
+            : false;
+
+        if (!passwordMatches) {
+            return res.status(401).json({ message: "Wrong email or password" });
+        }
+
+        const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET, {
+            expiresIn: "1d",
+        });
+
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 24 * 60 * 60 * 1000,
+        });
+
+        res.json({
+            message: "Login successful",
+            user: { id: user.id, fullName: user.fullName, email: user.email },
+        });
+    } catch (error) {
+        console.error("Login failed:", error.code || error.name);
         res.status(500).json({ message: "Something went wrong" });
     }
 };
