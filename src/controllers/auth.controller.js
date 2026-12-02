@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 import prisma from "../db.js";
 import jwt from "jsonwebtoken";
+import { setAuthCookie } from "../utils/cookie.js";
 
 export const register = async (req, res) => {
     try {
@@ -103,4 +104,9 @@ export const logout = (req, res) => {
     });
 
     res.json({ message: "Logout successful" });
+};
+
+export const googleCallback = (req, res) => {
+    setAuthCookie(res, req.user.id);
+    res.redirect("/api/auth/me");
 };
