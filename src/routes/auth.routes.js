@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { register, login, getMe } from "../controllers/auth.controller.js";
+import { register, login, getMe, logout } from "../controllers/auth.controller.js";
 import { validate, registerSchema, loginSchema } from "../middleware/validate.middleware.js";
 import { requireAuth } from "../middleware/auth.middleware.js";
 const router = Router();
@@ -7,5 +7,6 @@ const router = Router();
 router.post("/register", validate(registerSchema), register);
 router.post("/login", validate(loginSchema), login);
 router.get("/me", requireAuth, getMe);
+router.post("/logout", logout);
 
 export default router;
