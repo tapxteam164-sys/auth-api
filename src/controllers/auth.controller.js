@@ -106,7 +106,7 @@ export const logout = (req, res) => {
     res.json({ message: "Logout successful" });
 };
 
-export const googleCallback = (req, res) => {
+export const oauthCallback = (req, res) => {
     setAuthCookie(res, req.user.id);
     res.redirect("/api/auth/me");
 };
