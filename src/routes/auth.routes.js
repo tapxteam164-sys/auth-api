@@ -9,9 +9,8 @@ const router = Router();
 const handleOAuth = (strategy) => (req, res, next) => {
     passport.authenticate(strategy, { session: false }, (err, user, info) => {
         if (err || !user) {
-            return res.status(401).json({
-                message: info?.message || "Login failed",
-            });
+           return res.redirect(
+            `${process.env.CLIENT_URL}/login?error=${encodeURIComponent(info?.message || "Login failed")}`);  
         }
         req.user = user;
         next();

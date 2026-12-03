@@ -108,5 +108,5 @@ export const logout = (req, res) => {
 
 export const oauthCallback = (req, res) => {
     setAuthCookie(res, req.user.id);
-    res.redirect("/api/auth/me");
+    res.redirect(`${process.env.CLIENT_URL}/welcome`);
 };
