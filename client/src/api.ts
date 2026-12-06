@@ -2,7 +2,7 @@ import type { RegisterInput, User } from "./types";
 
 // Empty in development (the Vite proxy handles /api).
 // When you deploy, set VITE_API_URL to your backend address.
-const BASE = import.meta.env.VITE_API_URL ?? "";
+const BASE = "https://auth-api-wy62.onrender.com";
 
 export class ApiError extends Error {
   status: number;
