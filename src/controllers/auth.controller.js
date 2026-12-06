@@ -1,7 +1,6 @@
 import bcrypt from "bcrypt";
 import prisma from "../db.js";
-import jwt from "jsonwebtoken";
-import { setAuthCookie } from "../utils/cookie.js";
+import { setAuthCookie, clearAuthCookie } from "../utils/cookie.js";
 
 export const register = async (req, res) => {
     try {
@@ -48,16 +47,7 @@ export const login = async (req, res) => {
             return res.status(401).json({ message: "Wrong email or password" });
         }
 
-        const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET, {
-            expiresIn: "1d",
-        });
-
-        res.cookie("token", token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax",
-            maxAge: 24 * 60 * 60 * 1000,
-        });
+        setAuthCookie(res, user.id);
 
         res.json({
             message: "Login successful",
@@ -97,12 +87,7 @@ export const getMe = async (req, res) => {
 };
 
 export const logout = (req, res) => {
-    res.clearCookie("token", {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-    });
-
+    clearAuthCookie(res);
     res.json({ message: "Logout successful" });
 };
 
